@@ -8,6 +8,7 @@
 import { DMMF } from '@prisma/generator-helper';
 import {
   extractFieldComments,
+  extractModelComments,
   parseZodAnnotations,
   generateCompleteZodSchema,
   getBaseZodTypeForField,
@@ -54,8 +55,14 @@ export interface EnhancedModelInfo {
 export function processModelsWithZodIntegration(
   models: DMMF.Model[],
   options: ZodIntegrationOptions = {},
-): EnhancedModelInfo[] {
+): {
+  enhancedModels: EnhancedModelInfo[];
+  modelComments: Map<string, string>;
+} {
   const enhancedModels: EnhancedModelInfo[] = [];
+
+  // Extract model comments
+  const modelComments = extractModelComments(models);
 
   for (const model of models) {
     try {
@@ -78,7 +85,10 @@ export function processModelsWithZodIntegration(
     }
   }
 
-  return enhancedModels;
+  return {
+    enhancedModels,
+    modelComments,
+  };
 }
 
 /**
@@ -291,14 +301,19 @@ function generateFallbackSchema(field: DMMF.Field): string {
  * @param enhancedModels - Array of enhanced model information
  * @returns Integration statistics
  */
-export function getZodIntegrationStatistics(enhancedModels: EnhancedModelInfo[]): {
+export function getZodIntegrationStatistics(result: {
+  enhancedModels: EnhancedModelInfo[];
+  modelComments: Map<string, string>;
+}): {
   totalModels: number;
   modelsWithZodAnnotations: number;
   totalFields: number;
   fieldsWithZodAnnotations: number;
   totalErrors: number;
   uniqueImports: number;
+  modelsWithComments: number;
 } {
+  const { enhancedModels, modelComments } = result;
   const stats = {
     totalModels: enhancedModels.length,
     modelsWithZodAnnotations: 0,
@@ -306,6 +321,7 @@ export function getZodIntegrationStatistics(enhancedModels: EnhancedModelInfo[])
     fieldsWithZodAnnotations: 0,
     totalErrors: 0,
     uniqueImports: 0,
+    modelsWithComments: modelComments.size,
   };
 
   const allImports = new Set<string>();
@@ -392,6 +408,7 @@ export function integrateZodWithExistingComments(
   options: ZodIntegrationOptions = {},
 ): {
   enhancedModels: EnhancedModelInfo[];
+  modelComments: Map<string, string>;
   backwardCompatibilityPreserved: boolean;
   integrationWarnings: string[];
 } {
@@ -400,7 +417,8 @@ export function integrateZodWithExistingComments(
 
   try {
     // Process models with Zod integration
-    const enhancedModels = processModelsWithZodIntegration(models, options);
+    const result = processModelsWithZodIntegration(models, options);
+    const { enhancedModels, modelComments } = result;
 
     // Check for backward compatibility concerns
     for (const enhancedModel of enhancedModels) {
@@ -421,6 +439,7 @@ export function integrateZodWithExistingComments(
 
     return {
       enhancedModels,
+      modelComments,
       backwardCompatibilityPreserved,
       integrationWarnings,
     };
@@ -439,6 +458,7 @@ export function integrateZodWithExistingComments(
         hasAnyZodAnnotations: false,
         zodProcessingErrors: ['Integration fallback due to processing error'],
       })),
+      modelComments: new Map(),
       backwardCompatibilityPreserved,
       integrationWarnings,
     };

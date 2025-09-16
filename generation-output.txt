@@ -1,0 +1,675 @@
+
+ RUN  v3.2.4 /Users/zacharymartinezhansen/Desktop/Code/prisma-zod-generator
+
+stdout | tests/comprehensive-schema-coverage.test.ts > Comprehensive Schema Coverage Tests > should discover all generated schemas
+📊 Discovered 176 schemas across 1 providers
+📋 Providers: default
+🗂️  Categories: enum, object, operation
+
+stdout | tests/mongodb-schema-coverage.test.ts > MongoDB Schema Coverage Tests > should import core MongoDB schemas
+📊 Core schemas: 0/0 imported successfully
+
+stdout | tests/mongodb-schema-coverage.test.ts > MongoDB Schema Coverage Tests > should sample and test additional MongoDB schemas
+📊 Sample schemas: 0/0 (0.0%)
+
+stdout | tests/mongodb-schema-coverage.test.ts > MongoDB Schema Coverage Tests > should validate all imported schemas
+✅ Validated 0/0 schemas successfully
+
+stdout | tests/mongodb-schema-coverage.test.ts > MongoDB Schema Coverage Tests > should measure validation performance
+⚡ Performance: 0 validations in 0ms (0.00ms avg)
+
+ ✓ tests/mongodb-schema-coverage.test.ts (4 tests) 29ms
+stdout | tests/comprehensive-schema-coverage.test.ts > Comprehensive Schema Coverage Tests > Schema Category Tests > should validate all enum schemas
+📈 enum: 7/7 schemas validated successfully
+
+stdout | tests/comprehensive-schema-coverage.test.ts > Comprehensive Schema Coverage Tests > Schema Category Tests > should validate all object schemas
+📈 object: 100/100 schemas validated successfully
+
+stdout | tests/comprehensive-schema-coverage.test.ts > Comprehensive Schema Coverage Tests > Schema Category Tests > should validate all operation schemas
+📈 operation: 34/34 schemas validated successfully
+
+stdout | tests/comprehensive-schema-coverage.test.ts > Comprehensive Schema Coverage Tests > Performance Schema Tests > should measure schema validation performance
+⚡ Performance: 50 schemas in 83ms (1.66ms avg)
+
+ ✓ tests/comprehensive-schema-coverage.test.ts (10 tests) 2765ms
+   ✓ Comprehensive Schema Coverage Tests > Schema Category Tests > should validate all object schemas  1584ms
+   ✓ Comprehensive Schema Coverage Tests > Schema Category Tests > should validate all operation schemas  794ms
+Prisma schema loaded from test-env-aggregate-groupby-1758065636310/schema.prisma
+✅ Zod schemas generated successfully with filtering applied
+
+
+✔ Generated Prisma Client (v6.15.0) to ./node_modules/.pnpm/@prisma+client@6.15.0_prisma@6.15.0_magicast@0.3.5_typescript@5.9.2__typescript@5.9.2/node_modules/@prisma/client in 134ms
+
+✔ Generated Prisma Zod Generator to ./test-env-aggregate-groupby-1758065636310/generated in 332ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+ ✓ tests/config.test.ts (14 tests) 25928ms
+   ✓ Configuration System Tests > Configuration File Parsing > should warn with tagged messages on file layout conflicts (useMultipleFiles mismatch)  24961ms
+   ✓ Configuration System Tests > Configuration Validation > should validate valid configuration  547ms
+stdout | tests/snake-case-aggregate-fix.test.ts > Snake case aggregate input fix > generates correct aggregate input imports for complex schema with relationships and variants
+✅ Snake case aggregate fix test passed - generated bundle has 5346 lines
+
+ ❯ tests/aggregate-groupby.test.ts (11 tests | 5 failed) 92727ms
+   × Aggregate and GroupBy Operations > Aggregate Operations > should include _avg and _sum aggregate imports 18ms
+     → expected false to be true // Object.is equality
+   × Aggregate and GroupBy Operations > Aggregate Operations > should include _avg and _sum fields in aggregate schema objects 1ms
+     → ENOENT: no such file or directory, open 'test-env-aggregate-groupby-1758065636310/generated/aggregateUser.schema.ts'
+   × Aggregate and GroupBy Operations > Aggregate Operations > should generate valid aggregate input schemas with numeric fields 1ms
+     → expected false to be true // Object.is equality
+   × Aggregate and GroupBy Operations > GroupBy Operations > should include _avg and _sum aggregate imports 2ms
+     → expected false to be true // Object.is equality
+   × Aggregate and GroupBy Operations > GroupBy Operations > should include _avg and _sum fields in groupBy schema objects 1ms
+     → ENOENT: no such file or directory, open 'test-env-aggregate-groupby-1758065636310/generated/groupByUser.schema.ts'
+   ✓ Aggregate and GroupBy Operations > Provider-Specific Support > should support avg/sum operations for 'postgresql' with [ 'Int', 'Float', 'BigInt', 'Decimal' ]  9910ms
+   ✓ Aggregate and GroupBy Operations > Provider-Specific Support > should support avg/sum operations for 'mysql' with [ 'Int', 'Float', 'BigInt', 'Decimal' ]  14863ms
+   ✓ Aggregate and GroupBy Operations > Provider-Specific Support > should support avg/sum operations for 'sqlite' with [ 'Int', 'Float', 'BigInt' ]  10224ms
+   ✓ Aggregate and GroupBy Operations > Provider-Specific Support > should support avg/sum operations for 'sqlserver' with [ 'Int', 'Float', 'BigInt', 'Decimal' ]  16258ms
+   ✓ Aggregate and GroupBy Operations > Provider-Specific Support > should support avg/sum operations for 'mongodb' with [ 'Int', 'Float', 'BigInt' ]  10964ms
+   ✓ Aggregate and GroupBy Operations > Edge Cases > should handle models with no numeric fields gracefully  16136ms
+ ❯ tests/integration-basic.test.ts (9 tests | 1 failed) 1266ms
+   ✓ Basic Integration Tests > Configuration Integration > should parse and validate configuration with all features  686ms
+   ✓ Basic Integration Tests > Configuration Integration > should handle configuration with model validation 167ms
+   ✓ Basic Integration Tests > Schema Generation Integration > should create proper test schemas 5ms
+   × Basic Integration Tests > Configuration Generator Integration > should generate various configuration types 30ms
+     → expected undefined to be true // Object.is equality
+   ✓ Basic Integration Tests > Error Handling Integration > should handle configuration parsing errors gracefully 23ms
+   ✓ Basic Integration Tests > Error Handling Integration > should handle validation errors with helpful messages 195ms
+   ✓ Basic Integration Tests > Feature Compatibility > should validate configuration with multiple features enabled 129ms
+   ✓ Basic Integration Tests > Feature Compatibility > should handle configuration discovery and defaults 11ms
+   ✓ Basic Integration Tests > Test Infrastructure Integration > should provide consistent test utilities 4ms
+stdout | tests/generated-schema.test.ts > Generated Schema Tests > Performance Tests > should perform validation efficiently
+Average validation time: 0.039ms
+
+ ✓ tests/generated-schema.test.ts (21 tests) 57ms
+stdout | tests/snake-case-aggregate-fix.test.ts > Snake case aggregate input fix > validates aggregate input schema content matches expected patterns
+✅ Aggregate input content validation test passed
+
+ ❯ tests/snake-case-aggregate-fix.test.ts (3 tests | 1 failed) 103795ms
+   ✓ Snake case aggregate input fix > generates correct aggregate input imports for complex schema with relationships and variants  38122ms
+   × Snake case aggregate input fix > handles aggregate inputs correctly for models with snake_case-like naming 36237ms
+     → expected [Function] to not throw an error but 'Error: Command failed: npx tsc --noEm…' was thrown
+   ✓ Snake case aggregate input fix > validates aggregate input schema content matches expected patterns  29434ms
+ ✓ tests/prisma-client-esm-config.test.ts (18 tests) 133763ms
+   ✓ Prisma Client ESM Configuration Tests > Legacy Prisma Client Generator (prisma-client-js) > should not add file extensions for legacy generator  14728ms
+   ✓ Prisma Client ESM Configuration Tests > New Prisma Client Generator (prisma-client) > CommonJS Module Format > should not add file extensions for CJS  10010ms
+   ✓ Prisma Client ESM Configuration Tests > New Prisma Client Generator (prisma-client) > ESM Module Format > should add .js extensions when importFileExtension is "js"  14658ms
+   ✓ Prisma Client ESM Configuration Tests > New Prisma Client Generator (prisma-client) > ESM Module Format > should add .mjs extensions when importFileExtension is "mjs"  10884ms
+   ✓ Prisma Client ESM Configuration Tests > New Prisma Client Generator (prisma-client) > ESM Module Format > should work with different runtime configurations  27464ms
+   ✓ Prisma Client ESM Configuration Tests > New Prisma Client Generator (prisma-client) > ESM Module Format > should not add extensions when importFileExtension is not specified  15258ms
+   ✓ Prisma Client ESM Configuration Tests > New Prisma Client Generator (prisma-client) > Mixed Configurations > should handle generator with only runtime specified  13328ms
+   ✓ Prisma Client ESM Configuration Tests > New Prisma Client Generator (prisma-client) > Mixed Configurations > should handle generator with only moduleFormat specified  14381ms
+   ✓ Prisma Client ESM Configuration Tests > Integration Tests > should handle all import types correctly  12981ms
+ ✓ tests/array-fields.test.ts (5 tests) 138083ms
+   ✓ Array Fields Feature Tests > Variant Schemas with Array Fields > should generate correct z.array() types in all variant schemas  25184ms
+   ✓ Array Fields Feature Tests > Result Schemas with Array Fields > should generate correct z.array() types in CRUD result schemas  26404ms
+   ✓ Array Fields Feature Tests > Aggregate and GroupBy with Array Fields > should handle array fields correctly in aggregate and groupBy operations  28750ms
+   ✓ Array Fields Feature Tests > Multiple Array Types Integration > should correctly handle all Prisma array types in a comprehensive model  29799ms
+   ✓ Array Fields Feature Tests > Issue #174 Regression Test > should specifically test the exact case from Issue #174  27942ms
+ ✓ tests/issue-227-zod-annotations.test.ts (4 tests) 115626ms
+   ✓ GitHub Issue #227 - @zod Comment Annotations Fixes > Spacing Sensitivity Fix > should handle @zod annotations with spaces between @zod and dot  27186ms
+   ✓ GitHub Issue #227 - @zod Comment Annotations Fixes > Relationship .optional() Preservation Fix > should preserve user-defined .optional() calls on relationship fields  29700ms
+   ✓ GitHub Issue #227 - @zod Comment Annotations Fixes > Zod v4 Email Syntax Fix > should generate z.email() syntax for Zod v4 compatibility  29888ms
+   ✓ GitHub Issue #227 - @zod Comment Annotations Fixes > Mixed Annotations Integration > should handle all fixes together in a complex scenario  28849ms
+ ❯ tests/issue-119-regression.test.ts (19 tests | 7 failed) 86ms
+   ✓ Issue #119 Regression Tests > SortOrderInput Schema > should validate with required sort field 4ms
+   ✓ Issue #119 Regression Tests > SortOrderInput Schema > should validate with sort and optional nulls field 0ms
+   ✓ Issue #119 Regression Tests > SortOrderInput Schema > should reject invalid sort values 1ms
+   ✓ Issue #119 Regression Tests > SortOrderInput Schema > should reject missing required sort field 1ms
+   ✓ Issue #119 Regression Tests > Args Schemas (TypeScript Compilation Fix) > should import UserArgs schema without TypeScript errors 13ms
+   ✓ Issue #119 Regression Tests > Args Schemas (TypeScript Compilation Fix) > should import PostArgs schema without TypeScript errors 1ms
+   × Issue #119 Regression Tests > Args Schemas (TypeScript Compilation Fix) > should validate UserArgs with select field 20ms
+     → Schema validation failed for valid data: [{"code":"unrecognized_keys","keys":["select"],"path":[],"message":"Unrecognized key: \"select\""}]
+   × Issue #119 Regression Tests > Args Schemas (TypeScript Compilation Fix) > should validate UserArgs with include field 1ms
+     → Schema validation failed for valid data: [{"code":"unrecognized_keys","keys":["include"],"path":[],"message":"Unrecognized key: \"include\""}]
+   × Issue #119 Regression Tests > Args Schemas (TypeScript Compilation Fix) > should validate PostArgs with select and include 1ms
+     → Schema validation failed for valid data: [{"code":"unrecognized_keys","keys":["select","include"],"path":[],"message":"Unrecognized keys: \"select\", \"include\""}]
+   ✓ Issue #119 Regression Tests > Args Schemas (TypeScript Compilation Fix) > should validate empty Args objects 0ms
+   ✓ Issue #119 Regression Tests > PostCreateInput Schema Structure > should have PostCreateInput schema defined 0ms
+   ✓ Issue #119 Regression Tests > PostCreateInput Schema Structure > should reject invalid data types 2ms
+   ✓ Issue #119 Regression Tests > PostCreateInput Schema Structure > should reject completely empty object 1ms
+   ✓ Issue #119 Regression Tests > Select Schema Integration > should validate UserSelect with boolean fields 7ms
+   × Issue #119 Regression Tests > Select Schema Integration > should validate UserSelect with nested Post args 1ms
+     → Schema validation failed for valid data: [{"expected":"boolean","code":"invalid_type","path":["posts"],"message":"Invalid input: expected boolean, received object"}]
+   × Issue #119 Regression Tests > Select Schema Integration > should validate PostSelect with nested User args 3ms
+     → Schema validation failed for valid data: [{"code":"invalid_union","errors":[[{"expected":"boolean","code":"invalid_type","path":[],"message":"Invalid input: expected boolean, received object"}],[{"code":"unrecognized_keys","keys":["select"],"path":[],"message":"Unrecognized key: \"select\""}]],"path":["author"],"message":"Invalid input"}]
+   ✓ Issue #119 Regression Tests > Regression Prevention > should maintain enum direct reference (no lazy loading) 0ms
+   × Issue #119 Regression Tests > Regression Prevention > should maintain Args schema functionality without Prisma type constraints 23ms
+     → expected false to be true // Object.is equality
+   × Issue #119 Regression Tests > Regression Prevention > should preserve backward compatibility with existing schemas 2ms
+     → expected false to be true // Object.is equality
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for postgresql
+  📄 Generating schemas for PostgreSQL...
+  ✅ Schema generation completed in 14447ms
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for postgresql
+  🧪 Running core tests for PostgreSQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for postgresql
+  🔬 Running provider-specific tests for PostgreSQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for postgresql
+  ⚡ Running performance tests for PostgreSQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for mysql
+  📄 Generating schemas for MySQL...
+  ✅ Schema generation completed in 13413ms
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for mysql
+  🧪 Running core tests for MySQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for mysql
+  🔬 Running provider-specific tests for MySQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for mysql
+  ⚡ Running performance tests for MySQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for mongodb
+  📄 Generating schemas for MongoDB...
+  ✅ Schema generation completed in 13550ms
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for mongodb
+  🧪 Running core tests for MongoDB...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for mongodb
+  🔬 Running provider-specific tests for MongoDB...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for mongodb
+  ⚡ Running performance tests for MongoDB...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for sqlite
+  📄 Generating schemas for SQLite...
+  ✅ Schema generation completed in 13428ms
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for sqlite
+  🧪 Running core tests for SQLite...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for sqlite
+  🔬 Running provider-specific tests for SQLite...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for sqlite
+  ⚡ Running performance tests for SQLite...
+
+ ❯ tests/circular-dependency-exclusion.test.ts (7 tests | 7 failed) 194601ms
+   × Circular Dependency Exclusion Feature > pureModelsExcludeCircularRelations option > should exclude circular relations in simple two-model cycle (Deal <-> Opportunity) 24807ms
+     → expected false to be true // Object.is equality
+   × Circular Dependency Exclusion Feature > pureModelsExcludeCircularRelations option > should handle complex three-model cycle (User -> Company -> Project -> User) 26692ms
+     → expected false to be true // Object.is equality
+   × Circular Dependency Exclusion Feature > pureModelsExcludeCircularRelations option > should handle self-referencing models (Category -> Category) 28608ms
+     → expected false to be true // Object.is equality
+   × Circular Dependency Exclusion Feature > pureModelsExcludeCircularRelations option > should work correctly when circular exclusion is disabled 29618ms
+     → expected false to be true // Object.is equality
+   × Circular Dependency Exclusion Feature > pureModelsExcludeCircularRelations option > should only apply when both pureModels and pureModelsIncludeRelations are enabled 28149ms
+     → expected false to be true // Object.is equality
+   × Circular Dependency Exclusion Feature > pureModelsExcludeCircularRelations option > should preserve non-circular relations while excluding only circular ones 28840ms
+     → expected false to be true // Object.is equality
+   × Circular Dependency Exclusion Feature > TypeScript Compilation Validation > should generate TypeScript-compilable schemas when circular exclusion is enabled 27885ms
+     → expected false to be true // Object.is equality
+ ❯ tests/single-file-mode.test.ts (7 tests | 5 failed) 195244ms
+   × Single-file output mode > creates exactly one file and inlines pure model schemas when pureModels=true 24977ms
+     → expected [ …(2) ] to deeply equal [ 'schemas.ts' ]
+   × Single-file output mode > emits only pure model schemas when variants disabled and pureModels=true in single-file custom mode 26492ms
+     → expected [ …(2) ] to deeply equal [ 'schemas.ts' ]
+   × Single-file output mode > creates exactly one file with only object/operation schemas when pureModels=false and all variants disabled 28838ms
+     → expected [ …(2) ] to deeply equal [ 'schemas.ts' ]
+   × Single-file output mode > creates exactly one file (default name) with all content inlined 29741ms
+     → expected [ …(2) ] to deeply equal [ 'schemas.ts' ]
+   × Single-file output mode > supports custom singleFileName and leaves no other files 28080ms
+     → expected [ …(2) ] to deeply equal [ 'bundle.ts' ]
+   ✓ Single-file output mode > keeps multi-file mode behavior unchanged when useMultipleFiles is true  28968ms
+   ✓ Single-file output mode > includes Prisma type import when ZodType generics are used in single-file mode  28146ms
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for sqlserver
+  📄 Generating schemas for SQL Server...
+  ✅ Schema generation completed in 14048ms
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for sqlserver
+  🧪 Running core tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for sqlserver
+  🔬 Running provider-specific tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Schema Generation Tests > should generate schemas for sqlserver
+  ⚡ Running performance tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Cross-Provider Compatibility Tests > should generate consistent schemas across providers
+  ♻️  Using cached schemas for PostgreSQL (5736139ms newer)
+  ♻️  Using cached schemas for MySQL (5750201ms newer)
+  ♻️  Using cached schemas for MongoDB (5764000ms newer)
+  ♻️  Using cached schemas for SQLite (5777718ms newer)
+  ♻️  Using cached schemas for SQL Server (5791962ms newer)
+  🧪 Running core tests for PostgreSQL...
+  🧪 Running core tests for MySQL...
+  🧪 Running core tests for MongoDB...
+  🧪 Running core tests for SQLite...
+  🧪 Running core tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Cross-Provider Compatibility Tests > should generate consistent schemas across providers
+  🔬 Running provider-specific tests for PostgreSQL...
+  🔬 Running provider-specific tests for MySQL...
+  🔬 Running provider-specific tests for MongoDB...
+  🔬 Running provider-specific tests for SQLite...
+  🔬 Running provider-specific tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Cross-Provider Compatibility Tests > should generate consistent schemas across providers
+  ⚡ Running performance tests for PostgreSQL...
+  ⚡ Running performance tests for MySQL...
+  ⚡ Running performance tests for MongoDB...
+  ⚡ Running performance tests for SQL Server...
+  ⚡ Running performance tests for SQLite...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  ♻️  Using cached schemas for PostgreSQL (5736139ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  🧪 Running core tests for PostgreSQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  🔬 Running provider-specific tests for PostgreSQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  ⚡ Running performance tests for PostgreSQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  ♻️  Using cached schemas for MySQL (5750201ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  🧪 Running core tests for MySQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  🔬 Running provider-specific tests for MySQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  ⚡ Running performance tests for MySQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  ♻️  Using cached schemas for MongoDB (5764000ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  🧪 Running core tests for MongoDB...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  🔬 Running provider-specific tests for MongoDB...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  ⚡ Running performance tests for MongoDB...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  ♻️  Using cached schemas for SQLite (5777718ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  🧪 Running core tests for SQLite...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  🔬 Running provider-specific tests for SQLite...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  ⚡ Running performance tests for SQLite...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  ♻️  Using cached schemas for SQL Server (5791962ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  🧪 Running core tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  🔬 Running provider-specific tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+  ⚡ Running performance tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Performance Comparison Tests > should compare performance across providers
+Performance comparison:
+  postgresql: 710ms
+  mysql: 495ms
+  mongodb: 643ms
+  sqlite: 417ms
+  sqlserver: 423ms
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  ♻️  Using cached schemas for PostgreSQL (5736139ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  🧪 Running core tests for PostgreSQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  🔬 Running provider-specific tests for PostgreSQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  ⚡ Running performance tests for PostgreSQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  ♻️  Using cached schemas for MySQL (5750201ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  🧪 Running core tests for MySQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  🔬 Running provider-specific tests for MySQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  ⚡ Running performance tests for MySQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  ♻️  Using cached schemas for MongoDB (5764000ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  🧪 Running core tests for MongoDB...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  🔬 Running provider-specific tests for MongoDB...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  ⚡ Running performance tests for MongoDB...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  ♻️  Using cached schemas for SQLite (5777718ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  🧪 Running core tests for SQLite...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  🔬 Running provider-specific tests for SQLite...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  ⚡ Running performance tests for SQLite...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  ♻️  Using cached schemas for SQL Server (5791962ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  🧪 Running core tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  🔬 Running provider-specific tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Feature Coverage Tests > should test all declared features for each provider
+  ⚡ Running performance tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  ♻️  Using cached schemas for PostgreSQL (5736139ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  🧪 Running core tests for PostgreSQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  🔬 Running provider-specific tests for PostgreSQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  ⚡ Running performance tests for PostgreSQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  ♻️  Using cached schemas for MySQL (5750201ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  🧪 Running core tests for MySQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  🔬 Running provider-specific tests for MySQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  ⚡ Running performance tests for MySQL...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  ♻️  Using cached schemas for MongoDB (5764000ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  🧪 Running core tests for MongoDB...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  🔬 Running provider-specific tests for MongoDB...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  ⚡ Running performance tests for MongoDB...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  ♻️  Using cached schemas for SQLite (5777718ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  🧪 Running core tests for SQLite...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  🔬 Running provider-specific tests for SQLite...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  ⚡ Running performance tests for SQLite...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  ♻️  Using cached schemas for SQL Server (5791962ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  🧪 Running core tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  🔬 Running provider-specific tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Limitation Handling Tests > should handle provider limitations correctly
+  ⚡ Running performance tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Comprehensive Integration Test > should run complete test suite across all providers
+🚀 Starting multi-provider test suite...
+📊 Running 5 providers in parallel...
+🔄 Pre-generating all schemas in parallel...
+  ♻️  Using cached schemas for PostgreSQL (5736139ms newer)
+  ♻️  Using cached schemas for MySQL (5750201ms newer)
+  ♻️  Using cached schemas for MongoDB (5764000ms newer)
+  ♻️  Using cached schemas for SQLite (5777718ms newer)
+  ♻️  Using cached schemas for SQL Server (5791962ms newer)
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Comprehensive Integration Test > should run complete test suite across all providers
+✅ All schemas pre-generated
+
+ ✓ tests/issue-227-single-file-imports.test.ts (4 tests) 114686ms
+   ✓ GitHub Issue #227 - Single File Mode Import Fixes > @prisma/client Import Path Fix > should generate clean @prisma/client import instead of deeply nested node_modules path  28852ms
+   ✓ GitHub Issue #227 - Single File Mode Import Fixes > @prisma/client Import Path Fix > should handle custom Prisma client output paths without node_modules references  27968ms
+   ✓ GitHub Issue #227 - Single File Mode Import Fixes > Single File Mode with Zod Annotations > should properly bundle all Issue #227 fixes in single-file mode  28391ms
+   ✓ GitHub Issue #227 - Single File Mode Import Fixes > Edge Cases > should handle node_modules detection in various scenarios  29472ms
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Comprehensive Integration Test > should run complete test suite across all providers
+  ♻️  Using cached schemas for PostgreSQL (5736139ms newer)
+  ♻️  Using cached schemas for MySQL (5750201ms newer)
+  ♻️  Using cached schemas for MongoDB (5764000ms newer)
+  ♻️  Using cached schemas for SQLite (5777718ms newer)
+  ♻️  Using cached schemas for SQL Server (5791962ms newer)
+  🧪 Running core tests for PostgreSQL...
+  🧪 Running core tests for MySQL...
+  🧪 Running core tests for MongoDB...
+  🧪 Running core tests for SQLite...
+  🧪 Running core tests for SQL Server...
+
+ ❯ tests/typescript-inference-lazy-relations.test.ts (7 tests | 3 failed) 41ms
+   ✓ TypeScript Inference Fix for z.lazy() Relations > Schema Generation Fix > should generate schemas without explicit type annotations for complex relations 3ms
+   ✓ TypeScript Inference Fix for z.lazy() Relations > Schema Generation Fix > should have working schema methods after fix 1ms
+   × TypeScript Inference Fix for z.lazy() Relations > Basic Validation Tests > should validate basic ProfileCreateInput structure 23ms
+     → expected false to be true // Object.is equality
+   ✓ TypeScript Inference Fix for z.lazy() Relations > Basic Validation Tests > should require the user field in ProfileCreateInput 2ms
+   × TypeScript Inference Fix for z.lazy() Relations > Basic Validation Tests > should validate nested user creation 3ms
+     → expected false to be true // Object.is equality
+   × TypeScript Inference Fix for z.lazy() Relations > Regression Prevention > should maintain runtime validation behavior for required fields 2ms
+     → expected false to be true // Object.is equality
+   ✓ TypeScript Inference Fix for z.lazy() Relations > Regression Prevention > should handle schema parsing without throwing errors 3ms
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Comprehensive Integration Test > should run complete test suite across all providers
+  🔬 Running provider-specific tests for PostgreSQL...
+  🔬 Running provider-specific tests for MySQL...
+  🔬 Running provider-specific tests for MongoDB...
+  🔬 Running provider-specific tests for SQLite...
+  🔬 Running provider-specific tests for SQL Server...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Comprehensive Integration Test > should run complete test suite across all providers
+  ⚡ Running performance tests for PostgreSQL...
+  ⚡ Running performance tests for MySQL...
+  ⚡ Running performance tests for MongoDB...
+  ⚡ Running performance tests for SQL Server...
+  ⚡ Running performance tests for SQLite...
+
+stdout | tests/multi-provider/multi-provider.test.ts > Multi-Provider Integration Tests > Comprehensive Integration Test > should run complete test suite across all providers
+
+📊 Test report saved to: /Users/zacharymartinezhansen/Desktop/Code/prisma-zod-generator/test-report.json
+
+============================================================
+📋 MULTI-PROVIDER TEST SUMMARY
+============================================================
+
+📅 Timestamp: 2025-09-16T23:37:29.765Z
+📦 Version: 1.20.3
+🗄️  Providers: postgresql, mysql, mongodb, sqlite, sqlserver
+
+📊 Overall Results:
+  Total Tests: 60
+  ✅ Passed: 60
+  ❌ Failed: 0
+  ⏭️  Skipped: 0
+  📈 Coverage: 100.00%
+  ⏱️  Duration: 5265ms
+
+🏷️  Provider Results:
+  ✅ postgresql: 12/12 (100.0%)
+  ✅ mysql: 12/12 (100.0%)
+  ✅ mongodb: 12/12 (100.0%)
+  ✅ sqlite: 12/12 (100.0%)
+  ✅ sqlserver: 12/12 (100.0%)
+
+⚡ Performance Metrics:
+  Generation Time:
+    postgresql: 0ms
+    mysql: 0ms
+    mongodb: 0ms
+    sqlite: 0ms
+    sqlserver: 0ms
+
+============================================================
+✅ All tests passed successfully!
+
+Prisma schema loaded from prisma/schemas/postgresql/schema.prisma
+✅ Zod schemas generated successfully with filtering applied
+
+
+✔ Generated Prisma Client (v6.15.0) to ./node_modules/.pnpm/@prisma+client@6.15.0_prisma@6.15.0_magicast@0.3.5_typescript@5.9.2__typescript@5.9.2/node_modules/@prisma/client in 300ms
+
+✔ Generated Prisma Zod Generator to ./prisma/schemas/postgresql/generated in 1.12s
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+
+🛑 Hardcoding URLs in your schema poses a security risk: https://pris.ly/d/datasource-env
+
+stdout | tests/integration.test.ts > Integration Tests for Combined Features > Performance and Memory Usage > should generate schemas efficiently with memory constraints
+Performance metrics:
+          Execution time: 29881ms
+          Memory increase: -1MB
+
+ ❯ tests/integration.test.ts (8 tests | 3 failed) 231126ms
+   × Integration Tests for Combined Features > Full Feature Integration > should generate schemas with all features enabled together 25304ms
+     → expected false to be true // Object.is equality
+   × Integration Tests for Combined Features > Full Feature Integration > should handle complex relationships with all features enabled 27086ms
+     → expected 'import { z } from \'zod\';\nimport ty…' to match /comments:/
+   ✓ Integration Tests for Combined Features > Error Handling and Edge Cases > should handle conflicting configuration gracefully  28780ms
+   ✓ Integration Tests for Combined Features > Error Handling and Edge Cases > should handle invalid @zod annotations with other features  29694ms
+   × Integration Tests for Combined Features > Error Handling and Edge Cases > should handle large schemas with all features efficiently 31739ms
+     → expected 31260 to be less than 30000
+   ✓ Integration Tests for Combined Features > Configuration Edge Cases > should handle empty and minimal configurations  29238ms
+   ✓ Integration Tests for Combined Features > Configuration Edge Cases > should handle maximum configuration complexity  29340ms
+   ✓ Integration Tests for Combined Features > Performance and Memory Usage > should generate schemas efficiently with memory constraints  29941ms
+stdout | tests/multi-provider/multi-provider.test.ts > PostgreSQL Provider Tests
+Setting up PostgreSQL provider...
+Imported schemas from /Users/zacharymartinezhansen/Desktop/Code/prisma-zod-generator/prisma/schemas/postgresql/generated
+
+stdout | tests/multi-provider/multi-provider.test.ts > PostgreSQL Provider Tests
+✅ PostgreSQL provider setup complete
+
+stdout | tests/multi-provider/multi-provider.test.ts > PostgreSQL Provider Tests
+Cleaning up PostgreSQL provider...
+
+ ❯ tests/optional-nullable-behavior.test.ts (6 tests | 4 failed) 51ms
+   × Optional vs Nullable behavior in object schemas > PostCreateInputObjectSchema > optional scalar/enum fields accept null (optional + nullable) 22ms
+     → Schema validation failed for valid data: [{"code":"unrecognized_keys","keys":["updatedAt"],"path":[],"message":"Unrecognized key: \"updatedAt\""}]
+   ✓ Optional vs Nullable behavior in object schemas > PostCreateInputObjectSchema > optional relation field remains optional-only (rejects null) 7ms
+   × Optional vs Nullable behavior in object schemas > UserCreateInputObjectSchema > optional non-relation fields accept null (name, role) 2ms
+     → Schema validation failed for valid data: [{"expected":"object","code":"invalid_type","path":["posts"],"message":"Invalid input: expected object, received undefined"}]
+   × Optional vs Nullable behavior in object schemas > UserCreateInputObjectSchema > optional relation field (posts) remains optional-only (rejects null) 2ms
+     → Schema validation failed for valid data: [{"expected":"object","code":"invalid_type","path":["posts"],"message":"Invalid input: expected object, received undefined"}]
+   ✓ Optional vs Nullable behavior in object schemas > Nested relation operation args remain optional-only > UserCreateNestedOneWithoutPostsInput: create/connectOrCreate/connect reject null 3ms
+   × Optional vs Nullable behavior in object schemas > Where input tolerates null for optional non-relation unions > UserWhereInputObjectSchema: AND/OR/NOT/email/name/password/role accept null due to optional + nullable 12ms
+     → Schema validation failed for valid data: [{"code":"invalid_union","errors":[[{"expected":"object","code":"invalid_type","path":[],"message":"Invalid input: expected object, received null"}],[{"expected":"array","code":"invalid_type","path":[],"message":"Invalid input: expected array, received null"}]],"path":["AND"],"message":"Invalid input"}]
+ ✓ tests/issue-118-output-directory.test.ts (2 tests) 43540ms
+   ✓ Issue #118: Output Directory Structure > should generate schemas directly in the specified output directory, not in a nested schemas/ folder  27539ms
+   ✓ Issue #118: Output Directory Structure > should work correctly when output directory does not end with "schemas"  15952ms
+Prisma schema loaded from prisma/schemas/mysql/schema.prisma
+✅ Zod schemas generated successfully with filtering applied
+
+
+✔ Generated Prisma Client (v6.15.0) to ./node_modules/.pnpm/@prisma+client@6.15.0_prisma@6.15.0_magicast@0.3.5_typescript@5.9.2__typescript@5.9.2/node_modules/@prisma/client in 155ms
+
+✔ Generated Prisma Zod Generator to ./prisma/schemas/mysql/generated in 460ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+🛑 Hardcoding URLs in your schema poses a security risk: https://pris.ly/d/datasource-env
+
+stdout | tests/multi-provider/multi-provider.test.ts > MySQL Provider Tests
+Setting up MySQL provider...
+Imported schemas from /Users/zacharymartinezhansen/Desktop/Code/prisma-zod-generator/prisma/schemas/mysql/generated
+
+stdout | tests/multi-provider/multi-provider.test.ts > MySQL Provider Tests
+✅ MySQL provider setup complete
+
+stdout | tests/multi-provider/multi-provider.test.ts > MySQL Provider Tests
+Cleaning up MySQL provider...
+
+Prisma schema loaded from prisma/schemas/mongodb/schema.prisma
+✅ Zod schemas generated successfully with filtering applied
+
+
+✔ Generated Prisma Client (v6.15.0) to ./node_modules/.pnpm/@prisma+client@6.15.0_prisma@6.15.0_magicast@0.3.5_typescript@5.9.2__typescript@5.9.2/node_modules/@prisma/client in 228ms
+
+✔ Generated Prisma Zod Generator to ./prisma/schemas/mongodb/generated in 868ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+🛑 Hardcoding URLs in your schema poses a security risk: https://pris.ly/d/datasource-env
+
+stdout | tests/multi-provider/multi-provider.test.ts > MongoDB Provider Tests
+Setting up MongoDB provider...
+Imported schemas from /Users/zacharymartinezhansen/Desktop/Code/prisma-zod-generator/prisma/schemas/mongodb/generated
+
+stdout | tests/multi-provider/multi-provider.test.ts > MongoDB Provider Tests
+✅ MongoDB provider setup complete
+
+stdout | tests/multi-provider/multi-provider.test.ts > MongoDB Provider Tests
+Cleaning up MongoDB provider...
+
+Prisma schema loaded from prisma/schemas/sqlite/schema.prisma
+ ❯ tests/zod-custom-use-more.test.ts (1 test | 1 failed) 29155ms
+   × @zod.custom.use common patterns > handles union, record, optional field, and multiline override 29153ms
+     → expected false to be true // Object.is equality
+ ✓ tests/prisma-client-preview-options.test.ts (4 tests) 76916ms
+   ✓ prisma-client generator option > handles multiple import / generated file extension combinations  44009ms
+   ✓ prisma-client generator option > supports different runtimes without breaking imports  14376ms
+   ✓ prisma-client generator option > handles binaryTargets and previewFeatures with legacy generator  8830ms
+   ✓ prisma-client generator option > respects custom output path depth (nested relative import)  9694ms
+✅ Zod schemas generated successfully with filtering applied
+
+
+✔ Generated Prisma Client (v6.15.0) to ./node_modules/.pnpm/@prisma+client@6.15.0_prisma@6.15.0_magicast@0.3.5_typescript@5.9.2__typescript@5.9.2/node_modules/@prisma/client in 151ms
+
+✔ Generated Prisma Zod Generator to ./prisma/schemas/sqlite/generated in 395ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+stdout | tests/multi-provider/multi-provider.test.ts > SQLite Provider Tests
+Setting up SQLite provider...
+Imported schemas from /Users/zacharymartinezhansen/Desktop/Code/prisma-zod-generator/prisma/schemas/sqlite/generated
+
+stdout | tests/multi-provider/multi-provider.test.ts > SQLite Provider Tests
+✅ SQLite provider setup complete
+
+stdout | tests/multi-provider/multi-provider.test.ts > SQLite Provider Tests
+Cleaning up SQLite provider...
+

@@ -1805,14 +1805,14 @@ async function generateVariantSchemaContent(
 
   // Get enhanced models with @zod annotation processing
   const { processModelsWithZodIntegration } = await import('./helpers/zod-integration');
-  const enhancedModels = processModelsWithZodIntegration([model], {
+  const zodResult = processModelsWithZodIntegration([model], {
     enableZodAnnotations: true,
     generateFallbackSchemas: true,
     validateTypeCompatibility: true,
     collectDetailedErrors: true,
     zodVersion: config?.zodImportTarget || 'auto',
   });
-  const enhancedModel = enhancedModels[0];
+  const enhancedModel = zodResult.enhancedModels[0];
 
   const fieldDefinitions = enabledFields
     .map((field) => {

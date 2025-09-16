@@ -30,6 +30,14 @@ export interface ExtractedFieldComment {
 }
 
 /**
+ * Interface for @zod.meta() directive
+ */
+export interface ZodMetaDirective {
+  type: 'meta';
+  metadata: Record<string, any>;
+}
+
+/**
  * Extract comments from Prisma DMMF model fields
  *
  * This function processes Prisma model field definitions and extracts
@@ -166,8 +174,10 @@ export function detectZodAnnotations(comment: string): boolean {
   }
 
   // Look for @zod patterns (case-insensitive) - allow optional whitespace between @zod and .
+  // Also check for @zod.meta() directive
   const zodPattern = /@zod\s*\./i;
-  return zodPattern.test(comment);
+  const metaPattern = /@zod\.meta\s*\(/i;
+  return zodPattern.test(comment) || metaPattern.test(comment);
 }
 
 /**
@@ -439,6 +449,71 @@ export function parseZodAnnotations(
   }
 
   return result;
+}
+
+/**
+ * Parse @zod.meta() directive from comment
+ *
+ * @param comment - Comment string potentially containing @zod.meta directive
+ * @returns Parsed meta directive or null if not found
+ */
+export function parseMetaDirective(comment: string): ZodMetaDirective | null {
+  const metaMatch = comment.match(/@zod\.meta\s*\(\s*(\{[\s\S]*?\})\s*\)/i);
+  if (!metaMatch) return null;
+
+  try {
+    // Parse the JSON-like object syntax
+    const metaString = metaMatch[1];
+    // Use safe JSON parsing with eval fallback for complex objects
+    const metadata = evaluateMetaObject(metaString);
+    return { type: 'meta', metadata };
+  } catch (error) {
+    console.warn(`Failed to parse @zod.meta directive: ${error}`);
+    return null;
+  }
+}
+
+/**
+ * Safely evaluate metadata object from string
+ *
+ * @param metaString - String containing metadata object
+ * @returns Parsed metadata object
+ */
+function evaluateMetaObject(metaString: string): Record<string, any> {
+  // Safely evaluate the metadata object
+  // Handle both JSON and JavaScript object syntax
+  try {
+    return JSON.parse(metaString);
+  } catch {
+    // Fallback to safe eval for JavaScript syntax
+    return Function(`"use strict"; return (${metaString})`)();
+  }
+}
+
+/**
+ * Extract plain comment text for commentsAsMeta feature
+ *
+ * @param comment - Comment string potentially containing @zod directives
+ * @returns Plain comment text with @zod directives removed
+ */
+export function extractPlainComment(comment: string): string | null {
+  // Remove @zod directives and extract plain comment text
+  // Handle multiline comments properly
+  const lines = comment.split('\n');
+  const plainLines: string[] = [];
+
+  for (const line of lines) {
+    // Skip lines with @zod directives
+    if (/@zod\s*\./i.test(line)) continue;
+
+    // Remove leading /// or * from comment lines
+    const plainLine = line.replace(/^\s*\/\/\/?\s*/, '').replace(/^\s*\*\s*/, '');
+    if (plainLine.trim()) {
+      plainLines.push(plainLine);
+    }
+  }
+
+  return plainLines.length > 0 ? plainLines.join(' ').trim() : null;
 }
 
 /**
@@ -1811,4 +1886,20 @@ export function getRequiredImports(
   }
 
   return imports;
+}
+
+/**
+ * Extract comments from Prisma DMMF models for model-level metadata
+ *
+ * @param models - Array of Prisma DMMF models
+ * @returns Map of model names to their documentation/comments
+ */
+export function extractModelComments(models: DMMF.Model[]): Map<string, string> {
+  const modelComments = new Map<string, string>();
+  for (const model of models) {
+    if (model.documentation) {
+      modelComments.set(model.name, model.documentation);
+    }
+  }
+  return modelComments;
 }

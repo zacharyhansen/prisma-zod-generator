@@ -62,12 +62,13 @@ export default class Transformer {
     this.enumTypes = params.enumTypes ?? [];
 
     // Process models with Zod integration on initialization
-    this.enhancedModels = processModelsWithZodIntegration(this.models, {
+    const zodResult = processModelsWithZodIntegration(this.models, {
       enableZodAnnotations: true,
       generateFallbackSchemas: true,
       validateTypeCompatibility: true,
       collectDetailedErrors: true,
     });
+    this.enhancedModels = zodResult.enhancedModels;
   }
 
   static setOutputPath(outPath: string) {
